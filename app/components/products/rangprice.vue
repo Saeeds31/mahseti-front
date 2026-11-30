@@ -2,39 +2,38 @@
   <div class="border rounded-inner p-4 mb-6 mt-2">
     <h3 class="font-semibold mb-3">محدوده قیمت</h3>
     <div class="flex gap-2 items-center">
-      <input type="number" v-model.number="localPriceRange[0]" class="border p-2 rounded w-full"
-        :placeholder="` ${Number(mainPriceRange.min_price).toLocaleString('fa-IR')}`" min="0" />
+      <input
+        type="number"
+        min="0"
+        class="border p-2 rounded w-full"
+        :value="priceRange[0]"
+        :placeholder="Number(mainPriceRange?.min_price || 0).toLocaleString('fa-IR')"
+        @input="update(0, $event.target.value)"
+      />
       <span class="px-2">تا</span>
-      <input type="number" v-model.number="localPriceRange[1]" class="border p-2 rounded w-full"
-        :placeholder="` ${Number(mainPriceRange.max_price).toLocaleString('fa-IR')} `" min="0" />
+      <input
+        type="number"
+        min="0"
+        class="border p-2 rounded w-full"
+        :value="priceRange[1]"
+        :placeholder="Number(mainPriceRange?.max_price || 0).toLocaleString('fa-IR')"
+        @input="update(1, $event.target.value)"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
-
 const props = defineProps({
-  priceRange: {
-    type: Array,
-  },
-  mainPriceRange: {
-    type: Object,
+  priceRange: { type: Array, default: () => ["", ""] },
+  mainPriceRange: { type: Object, default: () => ({}) },
+});
 
-  }
-})
+const emit = defineEmits(["update:priceRange"]);
 
-const emit = defineEmits(['update:priceRange'])
-
-const localPriceRange = ref([...props.priceRange])
-
-// همگام‌سازی با parent + لاگ‌گیری
-watch(localPriceRange, (newVal, oldVal) => {
-  emit('update:priceRange', newVal)
-}, { deep: true })
-
-// در صورت تغییر prop از parent
-watch(() => props.priceRange, (newVal) => {
-  localPriceRange.value = [...newVal]  // بهتره کپی بگیریم تا reactivity حفظ بشه
-}, { deep: true })
+function update(index, value) {
+  const next = [...props.priceRange];
+  next[index] = value === "" ? "" : Number(value);
+  emit("update:priceRange", next);
+}
 </script>

@@ -2,56 +2,40 @@
   <div class="p-4 border rounded-lg">
     <div class="flex justify-between items-center mb-2">
       <h3 class="font-bold">دسته‌بندی</h3>
-      <button @click="collapsed = !collapsed">
+      <button type="button" @click="collapsed = !collapsed">
         <IconArrowTop v-if="collapsed" />
         <IconArrowBottom v-else />
       </button>
     </div>
 
-    <div v-show="!collapsed" class="flex flex-col gap-2">
-      <label
+    <div v-show="!collapsed" class="flex flex-col gap-1">
+      <ProductsCategoryNode
         v-for="item in categories"
         :key="item.id"
-        class="flex justify-between items-center border-b last:border-b-0 pb-1"
-      >
-        <span>{{ item.title }}</span>
-        <input
-          type="checkbox"
-          :value="item.id"
-          v-model="localSelectedCategories"
-          class="ml-2 accent-green-600"
-        />
-      </label>
+        :item="item"
+        :selected="selectedCategories"
+        @toggle="toggle"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref } from "vue";
 
 const props = defineProps({
-  selectedCategories: {
-    type: Array,
-    default: () => []
-  },
-  categories: {
-    type: Array,
-    default: () => []
-  }
-})
+  selectedCategories: { type: Array, default: () => [] },
+  categories: { type: Array, default: () => [] },
+});
 
-const emit = defineEmits(['update:selectedCategories'])
+const emit = defineEmits(["update:selectedCategories"]);
 
-const collapsed = ref(false)
-const localSelectedCategories = ref([...props.selectedCategories])
+const collapsed = ref(false);
 
-// ارسال تغییرات به parent
-watch(localSelectedCategories, (val) => {
-  emit('update:selectedCategories', val)
-})
-
-// آپدیت local اگر prop تغییر کند
-watch(() => props.selectedCategories, (val) => {
-  localSelectedCategories.value = [...val]
-})
+function toggle(id) {
+  const next = props.selectedCategories.includes(id)
+    ? props.selectedCategories.filter((x) => x !== id)
+    : [...props.selectedCategories, id];
+  emit("update:selectedCategories", next);
+}
 </script>

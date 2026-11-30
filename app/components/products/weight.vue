@@ -1,80 +1,77 @@
 <template>
-  <div class="p-4 border rounded-inner mt-2">
-    <!-- header با toggle -->
-    <div class="flex justify-between items-center mb-2">
-      <h2 class="font-bold">سایز</h2>
-      <button @click="toggleCollapse">
-        <IconArrowTop v-if="collapsed" />
-        <IconArrowBottom v-else />
-      </button>
-    </div>
+  <div v-if="filterAttributes.length" class="flex flex-col gap-2">
+    <div
+      v-for="attr in filterAttributes"
+      :key="attr.id"
+      class="p-4 border rounded-inner mt-2"
+    >
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="font-bold">{{ attr.name }}</h2>
+        <button type="button" @click="toggleCollapse(attr.id)">
+          <IconArrowTop v-if="collapsedMap[attr.id]" />
+          <IconArrowBottom v-else />
+        </button>
+      </div>
 
-    <!-- لیست وزن‌ها -->
-    <div v-show="!collapsed" class="grid grid-cols-3 gap-2 py-4">
-      <div
-        v-for="(item, index) in weight"
-        :key="index"
-        @click="selectWeight(item)"
-        class="cursor-pointer text-center border p-2 rounded-inner transition-colors duration-200 text-xs"
-        :class="{
-          'bg-secondary text-primery border-black':
-            localSelectedWeight.includes(item),
-          'bg-primary text-muted border-border-light':
-            !localSelectedWeight.includes(item),
-        }"
-      >
-        <span>{{ item }} سایز</span>
+      <div v-show="!collapsedMap[attr.id]" class="grid grid-cols-3 gap-2 py-4">
+        <div
+          v-for="item in attr.values"
+          :key="item.id"
+          @click="toggleValue(item.id)"
+          class="cursor-pointer text-center border p-2 rounded-inner transition-colors duration-200 text-xs flex items-center justify-center gap-1"
+          :class="{
+            'bg-secondary text-primery border-black': selectedWeight.includes(item.id),
+            'bg-primary text-muted border-border-light': !selectedWeight.includes(item.id),
+          }"
+        >
+          <!-- اگر ویژگی رنگ (code) بود، دایره رنگی نشون بده -->
+          <span
+            v-if="attr.value_type === 'code' && item.extra_value"
+            class="inline-block w-4 h-4 rounded-full border border-gray-300"
+            :style="{ backgroundColor: item.extra_value }"
+          ></span>
+          <span>{{ item.value }}</span>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref, computed } from "vue";
+import { useCategoryStore } from "~/store/menu.js";
 
 const props = defineProps({
-  selectedWeight: {
-    type: Array,
-    default: () => [],
-  },
+  // آرایه‌ای از attributeValueIdهایی که انتخاب شدن
+  selectedWeight: { type: Array, default: () => [] },
 });
 
 const emit = defineEmits(["update:selectedWeight"]);
 
-const collapsed = ref(false);
-const weight = [36, 38, 40, 42, 44, 48];
-const localSelectedWeight = ref([...props.selectedWeight]);
+const categoryStore = useCategoryStore();
 
-// همگام‌سازی تغییرات به parent
-watch(localSelectedWeight, (val) => {
-  emit("update:selectedWeight", val);
-});
+// نگهداری وضعیت collapse برای هر ویژگی
+const collapsedMap = ref({});
 
-// وقتی parent مقدار رو تغییر داد (مثلاً ریست فیلتر)
-watch(
-  () => props.selectedWeight,
-  (val) => {
-    localSelectedWeight.value = [...val]; // کپی بگیریم
-  },
-  { deep: true }
-);
-
-function toggleCollapse() {
-  collapsed.value = !collapsed.value;
+function toggleCollapse(attrId) {
+  collapsedMap.value[attrId] = !collapsedMap.value[attrId];
 }
 
-// تابع جدید: فقط یک وزن رو انتخاب کن
-function selectWeight(item) {
-  // اگر همون آیتم قبلاً انتخاب شده بود، می‌تونی تصمیم بگیری:
-  // گزینه ۱: لغو انتخاب کنه (آرایه خالی بشه)
-  // گزینه ۲: همون بمونه (هیچ تغییری نکنه)
+// خواندن ویژگی‌ها از استور
+const filterAttributes = computed(() => {
+  return (
+    categoryStore.filters?.data?.attributes ||
+    categoryStore.filters?.attributes ||
+    []
+  );
+});
 
-  if (localSelectedWeight.value.includes(item)) {
-    // اگر بخوای با کلیک دوباره روی همون، انتخاب لغو بشه:
-    localSelectedWeight.value = [];
-  } else {
-    // فقط این یکی انتخاب بشه
-    localSelectedWeight.value = [item];
-  }
+// انتخاب/لغو انتخاب یک attributeValueId
+function toggleValue(valueId) {
+  const current = props.selectedWeight;
+  const next = current.includes(valueId)
+    ? current.filter((id) => id !== valueId)
+    : [...current, valueId];
+  emit("update:selectedWeight", next);
 }
 </script>

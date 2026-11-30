@@ -1,11 +1,10 @@
 <template>
-  <!-- حالت نمایش -->
   <div class="border rounded-inner p-4 mb-6 mt-2">
     <h3 class="font-semibold mb-1">حالت نمایش</h3>
     <div class="flex justify-between mt-8">
       <p class="text-muted text-sm">فقط کالا های موجود</p>
       <label class="switch">
-        <input type="checkbox" v-model="localOnlyAvailable" />
+        <input type="checkbox" v-model="value" />
         <span class="slider round"></span>
       </label>
     </div>
@@ -13,23 +12,21 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue"
+import { computed } from "vue";
 
 const props = defineProps({
-  onlyAvailable: { type: Boolean, default: false }
-})
-const emit = defineEmits(["update:onlyAvailable"])
+  onlyAvailable: { type: Boolean, default: false },
+});
 
-const localOnlyAvailable = ref(props.onlyAvailable)
+const emit = defineEmits(["update:onlyAvailable"]);
 
-watch(localOnlyAvailable, val => emit("update:onlyAvailable", val))
-watch(() => props.onlyAvailable, val => (localOnlyAvailable.value = val))
-
-
+const value = computed({
+  get: () => props.onlyAvailable,
+  set: (v) => emit("update:onlyAvailable", v),
+});
 </script>
 
 <style scoped>
-/* سوییچ ساده */
 .switch {
   position: relative;
   display: inline-block;

@@ -24,15 +24,15 @@ export const useApi = () => {
   const getProducts = async (params = {}) => {
     const cleaned = Object.fromEntries(
       Object.entries({
-        search: params.search ?? undefined,
-        in_stock: params.in_stock ?? undefined,
-        min_price: params.min_price ?? undefined,
-        max_price: params.max_price ?? undefined,
-        category_ids: params.category_ids ?? undefined,
-        weight: params.weight ?? undefined,
-        sort: params.sort_by ?? undefined,
-        page: params.page ?? undefined,
-      }).filter(([, v]) => v !== undefined && v !== ""),
+        search: params.search,
+        in_stock: params.in_stock,
+        min_price: params.min_price,
+        max_price: params.max_price,
+        category_ids: params.category_ids,
+        attribute_values: params.weight,
+        sort: params.sort_by,
+        page: params.page,
+      }).filter(([, v]) => v !== undefined && v !== null && v !== ""),
     );
 
     const res = await $api.get("/front/products", { params: cleaned });

@@ -2,30 +2,12 @@
 import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
-  modelValue: {
-    type: [String, Number],
-    default: null
-  },
-  weight: {
-    type: [Array, String],
-    default: () => []
-  },
-  options: {
-    type: Array,
-    default: () => []
-  },
-  label: {
-    type: String,
-    default: ''
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  showError: {
-    type: Boolean,
-    default: false
-  }
+  modelValue: { type: [String, Number], default: null },
+  weight: { type: [Array, String], default: () => [] },
+  options: { type: Array, default: () => [] },
+  label: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  showError: { type: Boolean, default: false }
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -42,17 +24,14 @@ const safeDecode = (value) => {
 
 const normalizeToArray = (input) => {
   if (Array.isArray(input)) return input
-
   if (typeof input === 'string') {
     try {
       const parsed = JSON.parse(input)
       if (Array.isArray(parsed)) return parsed
     } catch (error) { }
-
     if (input.includes(',')) return input.split(',').map((item) => item.trim())
     return [input]
   }
-
   return []
 }
 
@@ -98,9 +77,9 @@ watch(
 )
 
 const selectOption = (option) => {
-  // 🔹 فقط disabled واقعی جلوی انتخاب رو می‌گیره
-  // گزینه ناموجود قابل انتخابه چون ممکنه در ترکیب دیگه موجود باشه
   if (props.disabled) return
+  // 🔹 گزینهٔ ناموجود قابل انتخاب نیست
+  if (!option.isAvailable) return
   selectedOption.value = option
   emit('update:modelValue', option.id)
 }
@@ -113,21 +92,31 @@ const selectOption = (option) => {
     </p>
 
     <div class="grid grid-cols-4 gap-2">
-      <button v-for="option in normalizedOptions" :key="option.id" type="button" @click="selectOption(option)"
+      <button
+        v-for="option in normalizedOptions"
+        :key="option.id"
+        type="button"
+        @click="selectOption(option)"
         class="relative cursor-pointer text-center border p-2 rounded-inner transition-colors duration-200 text-xs"
         :class="{
           'bg-secondary text-primery !border-black':
             selectedOption?.id === option.id && !disabled,
           'bg-primary text-muted border-border-light':
             selectedOption?.id !== option.id || disabled,
-          'cursor-not-allowed opacity-50': disabled,
+          'cursor-not-allowed opacity-50': disabled || !option.isAvailable,
           'opacity-50': !option.isAvailable && !disabled
-        }">
+        }"
+      >
         <span :class="{ 'line-through': !option.isAvailable }">{{ option.label }}</span>
 
-        <!-- 🔹 ضربدر روی گزینه ناموجود -->
-        <svg v-if="!option.isAvailable" class="absolute inset-0 m-auto w-6 h-6 text-red-500 pointer-events-none"
-          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          v-if="!option.isAvailable"
+          class="absolute inset-0 m-auto w-6 h-6 text-red-500 pointer-events-none"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <line x1="4" y1="4" x2="20" y2="20" />
           <line x1="20" y1="4" x2="4" y2="20" />
         </svg>
