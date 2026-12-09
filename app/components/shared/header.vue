@@ -118,7 +118,7 @@
                   <li v-for="cat in categories" :key="cat.id">
                     <nuxt-link :to="cat.id === 0 ? '/products' : `/products?category_ids=${cat.id}`"
                       class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-                      @click="toggleMenu">
+                      @click="closeMenu">
                       <span>{{ cat.title }}</span>
                       <IconChevronLeft class="w-4 h-4 text-gray-400" />
                     </nuxt-link>
@@ -150,17 +150,15 @@ import { useApi } from "@/composables/api/useApi";
 import { storeToRefs } from "pinia";
 import { useSettingStore } from "~/store/settings";
 import { useCategoryStore } from "~/store/menu.js";
+import { useMobileMenu } from "~/composables/useMobileMenu";
+const { isMobileMenuOpen: isMenuOpen, toggleMenu, closeMenu } = useMobileMenu();
 const categoryStore = useCategoryStore();
 const settingStore = useSettingStore();
 
 const { getBase } = useApi();
 
-const isMenuOpen = ref(false);
 const { user } = storeToRefs(settingStore);
 
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value;
-};
 
 const openCartSidebar = () => {
   if (typeof window === "undefined") return;

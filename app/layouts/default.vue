@@ -1,10 +1,7 @@
 <!-- /app/layouts/default.vue -->
 <template>
   <div>
-    <SharedLoadingOverlay
-      :show="loadingStore.isGlobalLoading"
-      :message="loadingStore.loadingMessage"
-    />
+    <SharedLoadingOverlay :show="loadingStore.isGlobalLoading" :message="loadingStore.loadingMessage" />
 
     <SharedHeader />
     <main>
@@ -12,15 +9,11 @@
     </main>
 
     <!-- Global Cart Sidebar (available on all pages) -->
-    <CartSidebar
-      :show="showCartSidebar"
-      :cart-items="cartItems"
-      @close="closeSidebar"
-      @open="openSidebar"
-      @cart-updated="loadCartData"
-    />
+    <CartSidebar :show="showCartSidebar" :cart-items="cartItems" @close="closeSidebar" @open="openSidebar"
+      @cart-updated="loadCartData" />
 
     <sharedFooter />
+    <MobileBottomNav />
   </div>
 </template>
 

@@ -1,6 +1,4 @@
-<!-- components/header/BtnProfile.vue -->
 <template>
-  <!-- Profile Button - لاگین نکرده -->
   <button v-if="!user" @click="showLoginModal()"
     class="border-2 border-gray-300 flex items-center gap-2 p-2 rounded-xl transition">
     <span>ورود و عضویت</span>
