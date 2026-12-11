@@ -191,7 +191,6 @@ const increaseQuantity = async (item) => {
     await increaseCartItem(item.id);
     emit("cart-updated");
   } catch (error) {
-    console.error("❌ Failed to increase quantity:", error);
     toast.error("خطا در افزایش تعداد محصول");
   }
 };
@@ -209,7 +208,6 @@ const decreaseQuantity = async (item) => {
     await decreaseCartItem(item.id);
     emit("cart-updated");
   } catch (error) {
-    console.error("❌ Failed to decrease quantity:", error);
     toast.error("خطا در کاهش تعداد محصول");
   }
 };
@@ -227,7 +225,6 @@ const removeItem = async (item) => {
     await deleteCartItem(item.id);
     emit("cart-updated");
   } catch (error) {
-    console.error("❌ Failed to remove item:", error);
     toast.error("خطا در حذف محصول");
   }
 };

@@ -149,7 +149,6 @@ const toggleWishlist = async () => {
     }
     emit("wishlist-updated");
   } catch (error) {
-    console.error("❌ Wishlist toggle error:", error);
     toast.error("خطا در تغییر وضعیت علاقه‌مندی");
   }
 };

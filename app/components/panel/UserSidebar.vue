@@ -57,7 +57,6 @@ const userProfile = computed(() => {
       try {
         return JSON.parse(userData)
       } catch (error) {
-        console.error('❌ Failed to parse user data from localStorage:', error)
         return null
       }
     }

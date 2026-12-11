@@ -49,7 +49,6 @@ const loadCartData = async () => {
       const response = await getCart();
       cartItems.value = response.items || [];
     } catch (err) {
-      console.error("❌ Error loading cart (API):", err);
       cartItems.value = [];
     }
   } else {
@@ -59,7 +58,6 @@ const loadCartData = async () => {
         const cartData = JSON.parse(guestCart);
         cartItems.value = cartData.items || [];
       } catch (err) {
-        console.error("❌ Error loading cart (localStorage):", err);
         cartItems.value = [];
       }
     } else {
@@ -91,10 +89,6 @@ try {
   // اگر از قبل داده داریم، Pinia آن را ذخیره می‌کند و fetchMenuData اجرا نمی‌شود (به خاطر if داخلی)
   await categoryStore.fetchMenuData();
 } catch (error) {
-  console.error(
-    "Critical: Failed to pre-fetch menu data in default layout.",
-    error,
-  );
   // در اینجا می‌توانید یک پیام خطای کلی برای کاربر نهایی تنظیم کنید
 }
 </script>

@@ -66,7 +66,6 @@ const { data: profileData, pending: profilePending, refresh: refreshProfile } = 
     try {
       return await getUserProfile()
     } catch (error) {
-      console.error('❌ Failed to fetch user profile:', error)
       return { data: null }
     }
   },

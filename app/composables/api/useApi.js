@@ -232,7 +232,6 @@ export const useApi = () => {
       const res = await $api.get(`/front/products/${productId}/stock-alert`);
       return res.data;
     } catch (error) {
-      console.error("Error checking stock alert status:", error);
       return { has_requested: false, status: null, is_in_stock: false };
     }
   };

@@ -40,7 +40,6 @@ export const useWishlist = () => {
     } catch (error) {
       // فقط خطاهای غیر از timeout را لاگ کن
       if (!error.message?.includes('timeout')) {
-        console.error('❌ Error loading wishlist:', error)
       }
       wishlistItems.value = []
     } finally {
@@ -70,7 +69,6 @@ export const useWishlist = () => {
       await fetchWishlist(true) // رفرش لیست بعد از افزودن (force)
       return true
     } catch (error) {
-      console.error('❌ Error adding to wishlist:', error)
       throw error
     }
   }
@@ -82,7 +80,6 @@ export const useWishlist = () => {
       await fetchWishlist(true) // رفرش لیست بعد از حذف (force)
       return true
     } catch (error) {
-      console.error('❌ Error removing from wishlist:', error)
       throw error
     }
   }

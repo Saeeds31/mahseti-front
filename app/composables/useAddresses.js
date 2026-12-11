@@ -16,7 +16,6 @@ export const useAddresses = () => {
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'خطا در دریافت آدرس‌ها'
-      console.error('Error fetching addresses:', err)
       throw err
     } finally {
       loading.value = false
@@ -43,9 +42,6 @@ export const useAddresses = () => {
       await fetchAddresses()
       return response.data
     } catch (err) {
-      console.error('❌ Full error object:', err)
-      console.error('❌ Error response:', err.response)
-      console.error('❌ Error data:', err.response?.data)
       error.value = err.response?.data?.message || 'خطا در ایجاد آدرس'
 
       // نمایش toast خطا
@@ -102,7 +98,6 @@ export const useAddresses = () => {
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'خطا در حذف آدرس'
-      console.error('Error deleting address:', err)
 
       // نمایش toast خطا
       toast.error( err.response?.data?.message || 'خطا در حذف آدرس')

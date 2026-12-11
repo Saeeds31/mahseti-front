@@ -115,7 +115,6 @@ const submitForm = async () => {
     alert("پیام شما با موفقیت ارسال شد.");
     resetForm();
   } catch (error) {
-    console.error(error);
 
     const status = error?.response?.status;
     const apiErrors = error?.response?._data;

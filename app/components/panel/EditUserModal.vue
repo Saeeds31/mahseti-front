@@ -150,7 +150,6 @@ async function saveUser() {
     emit('save')
     emit('close')
   } catch (error) {
-    console.error('Failed to update profile:', error)
     toast.error( error.response?.data?.message || 'خطا در به‌روزرسانی اطلاعات')
   } finally {
     loading.value = false

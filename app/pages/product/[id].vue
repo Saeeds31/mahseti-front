@@ -78,7 +78,6 @@ const refreshWishlist = async () => {
     const response = await getWishlist();
     wishlistData.value = response;
   } catch (error) {
-    console.error("خطا در رفرش wishlist:", error);
   }
 };
 
@@ -189,7 +188,6 @@ const loadCartData = async () => {
       const response = await getCart();
       cartItems.value = response.items || [];
     } catch (err) {
-      console.error("❌ Error loading cart from API:", err);
       cartItems.value = [];
     }
   } else {
@@ -199,7 +197,6 @@ const loadCartData = async () => {
         const cartData = JSON.parse(guestCart);
         cartItems.value = cartData.items || [];
       } catch (err) {
-        console.error("❌ Error loading cart from localStorage:", err);
         cartItems.value = [];
       }
     } else {

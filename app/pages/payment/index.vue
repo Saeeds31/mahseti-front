@@ -454,7 +454,6 @@ async function handleCardTransferOrder() {
     navigateTo(`/panel/order/${response.data.order_id}`);
 
   } catch (err) {
-    console.error("❌ Card transfer order error:", err);
     toast.error(err.response?.data?.message || "خطا در ثبت سفارش");
   } finally {
     isProcessing.value = false;
@@ -474,7 +473,6 @@ const getSelectedReservation = () => {
   try {
     return JSON.parse(saved);
   } catch (error) {
-    console.error("Invalid reservation storage:", error);
 
     localStorage.removeItem(reservationStorageKey);
 
@@ -495,7 +493,6 @@ onMounted(async () => {
       }
 
     } catch (err) {
-      console.error("❌ Failed to parse cart data:", err);
     }
   }
 
@@ -516,7 +513,6 @@ onMounted(async () => {
           "اطلاعات آدرس و روش ارسال یافت نشد. لطفاً به مرحله قبل بازگردید.");
       }
     } catch (err) {
-      console.error("❌ Failed to parse shipping data:", err);
       toast.error("خطا در بارگذاری اطلاعات. لطفاً به مرحله قبل بازگردید.");
     }
   } else {
@@ -556,7 +552,6 @@ const fetchCheckoutSummary = async () => {
       couponCode.value = checkoutSummary.value.coupon.code || "";
     }
   } catch (err) {
-    console.error("❌ Failed to fetch checkout summary:", err);
   } finally {
     isFetchingSummary.value = false;
   }
@@ -677,7 +672,6 @@ async function handlePayment() {
       navigateTo("/panel/orders");
     }
   } catch (err) {
-    console.error("❌ Order error:", err);
     toast.error(err.response?.data?.message || "خطا در ثبت سفارش");
   } finally {
     isProcessing.value = false;

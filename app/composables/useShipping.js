@@ -27,7 +27,6 @@ export const useShipping = () => {
 
       
     } catch (err) {
-      console.error("❌ Error fetching shipping methods:", err);
 
       error.value =
         err.response?.data?.message || "خطا در دریافت روش‌های ارسال";

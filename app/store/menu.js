@@ -38,7 +38,6 @@ export const useCategoryStore = defineStore("category", () => {
         isLoaded.value = true;
         return response;
       } catch (error) {
-        console.error("❌ Failed to fetch menu data:", error);
       } finally {
         loading.value = false;
         pending = null;

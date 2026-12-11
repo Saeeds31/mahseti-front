@@ -35,7 +35,6 @@ try {
    const response = await getProductComments(route.params.id);
    comments.value = response;
 } catch (error) {
-   console.error("خطا در دریافت کامنت");
 }
 
 

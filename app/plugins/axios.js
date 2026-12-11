@@ -50,7 +50,6 @@ export default defineNuxtPlugin((nuxtApp) => {
         navigateTo("/");
       }
 
-      console.error("Axios error:", error.response?.data || error.message);
       return Promise.reject(error);
     },
   );

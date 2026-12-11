@@ -148,7 +148,6 @@ export const useCartStore = defineStore("cart", () => {
       });
       clearCart(); // پاک کردن cart محلی بعد از sync
     } catch (error) {
-      console.error("❌ Failed to sync cart:", error);
       throw error;
     } finally {
       isLoading.value = false;

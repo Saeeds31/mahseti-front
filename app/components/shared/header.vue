@@ -205,7 +205,6 @@ const { data: baseData } = await useAsyncData(
     try {
       return await getBase();
     } catch (error) {
-      console.error("❌ Failed to fetch base data in header:", error);
       return { data: { settings: [] } };
     }
   },

@@ -107,7 +107,6 @@ const submitComment = async () => {
       resetForm();
 
     } catch (error) {
-      console.error("Error registering stock alert:", error);
       toast.error(error.response?.data?.message || "خطا در ثبت درخواست");
     } finally {
       loading.value = false;

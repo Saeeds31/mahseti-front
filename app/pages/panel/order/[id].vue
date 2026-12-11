@@ -489,7 +489,6 @@ const fetchOrder = async () => {
       startTimer();
     }
   } catch (err) {
-    console.error('Error fetching order:', err);
     error.value = err.response?.data?.message || 'خطا در ارتباط با سرور';
   } finally {
     loading.value = false;

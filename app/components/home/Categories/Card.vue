@@ -44,7 +44,6 @@ const props = defineProps({
   item: { type: Object, required: true },
 });
 
-console.error(props.item)
 
 const { $getImageUrl } = useNuxtApp();
 

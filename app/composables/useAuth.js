@@ -51,7 +51,6 @@ export const useAuth = () => {
         step.value = "token";
       }
     } catch (error) {
-      console.error("❌ Check mobile error:", error);
       alert("خطا در بررسی شماره موبایل");
     } finally {
       btnLoader.value = false;
@@ -72,7 +71,6 @@ export const useAuth = () => {
         }
       }, 1000);
     } catch (error) {
-      console.error("❌ Send OTP error:", error);
       alert("خطا در ارسال کد تایید");
     } finally {
       btnLoader.value = false;
@@ -104,7 +102,6 @@ export const useAuth = () => {
         window.location.reload();
       }
     } catch (error) {
-      console.error("❌ Verify OTP error:", error);
       alert("کد تایید نامعتبر است");
     } finally {
       btnLoader.value = false;
@@ -132,7 +129,6 @@ export const useAuth = () => {
       closeModal();
       window.location.reload();
     } catch (error) {
-      console.error("❌ Login error:", error);
       alert("نام کاربری یا رمز عبور اشتباه است");
     } finally {
       btnLoader.value = false;
@@ -161,7 +157,6 @@ export const useAuth = () => {
       closeModal();
       window.location.reload();
     } catch (error) {
-      console.error("❌ Registration error:", error);
       alert("خطا در ثبت نام");
     } finally {
       btnLoader.value = false;
@@ -231,7 +226,6 @@ export const useApiAuth = () => {
     try {
       await $api.post("/front/logout");
     } catch (error) {
-      console.error("Logout error:", error);
     } finally {
       // پاک کردن از localStorage
       localStorage.removeItem("auth-token");

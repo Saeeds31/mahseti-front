@@ -16,8 +16,6 @@ export const useLocations = () => {
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'خطا در دریافت استان‌ها'
-      console.error('❌ Error fetching provinces:', err)
-      console.error('❌ Error response:', err.response?.data)
       throw err
     } finally {
       loadingProvinces.value = false
@@ -37,8 +35,6 @@ export const useLocations = () => {
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'خطا در دریافت شهرها'
-      console.error('❌ Error fetching cities:', err)
-      console.error('❌ Error response:', err.response?.data)
       throw err
     } finally {
       loadingCities.value = false

@@ -63,7 +63,6 @@ const checkStatus = async () => {
             });
         }
     } catch (error) {
-        console.error("Error checking stock alert:", error);
     }
 };
 const route = useRoute()
@@ -94,7 +93,6 @@ const handleRegisterRequest = async () => {
         });
         emit("request-updated", { productId: props.productId, status: "pending" });
     } catch (error) {
-        console.error("Error registering stock alert:", error);
         toast.error(error.response?.data?.message || "خطا در ثبت درخواست");
     } finally {
         isLoading.value = false;
@@ -114,7 +112,6 @@ const handleCancelRequest = async () => {
         });
         emit("request-updated", { productId: props.productId, status: "cancelled" });
     } catch (error) {
-        console.error("Error cancelling stock alert:", error);
         toast.error("خطا در لغو درخواست");
     } finally {
         isLoading.value = false;

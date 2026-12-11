@@ -121,7 +121,6 @@ const { data: walletData, refresh: refreshWallet } = await useAsyncData(
     try {
       return await getWallet()
     } catch (error) {
-      console.error('❌ Failed to fetch wallet:', error)
       return { data: null }
     }
   },
@@ -138,7 +137,6 @@ const { data: transactionsData, refresh: refreshTransactions } = await useAsyncD
     try {
       return await getWalletTransactions()
     } catch (error) {
-      console.error('❌ Failed to fetch transactions:', error)
       return { data: [] }
     }
   },
@@ -173,8 +171,6 @@ async function handleCharge() {
       chargeAmount.value = null
     }
   } catch (error) {
-    console.error('❌ Charge failed:', error)
-    
     toast.error( 'شارژ کیف پول با خطا مواجه شد. لطفا دوباره تلاش کنید.')
   } finally {
     isCharging.value = false

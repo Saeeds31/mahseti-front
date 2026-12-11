@@ -78,7 +78,6 @@ try {
   );
 } catch (err) {
   error.value = err;
-  console.error("خطا در بارگذاری صفحه اصلی:", err);
 } finally {
   pending.value = false;
 }

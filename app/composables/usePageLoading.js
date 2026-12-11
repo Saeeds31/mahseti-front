@@ -52,7 +52,6 @@ export const usePageLoading = () => {
 
       return results;
     } catch (error) {
-      console.error("خطا در بارگذاری صفحه:", error);
       throw error;
     } finally {
       loadingStore.hideLoading();

@@ -81,7 +81,6 @@ const { data: ordersData } = await useAsyncData(
     try {
       return await getOrders()
     } catch (error) {
-      console.error('❌ Failed to fetch orders:', error)
       return { data: [] }
     }
   },

@@ -321,7 +321,6 @@ const { data: cartData, refresh: refreshCart } = await useAsyncData(
     try {
       return await getCart();
     } catch (error) {
-      console.error("❌ Failed to fetch cart:", error);
       return { items: [], summary: { subtotal: 0, product_discount_total: 0 } };
     } finally {
       loading.value = false;
@@ -435,7 +434,6 @@ const loadActiveReservations = async () => {
             localStorage.removeItem(reservationStorageKey);
           }
         } catch (error) {
-          console.error("Invalid saved reservation:", error);
 
           selectedReservation.value = null;
           localStorage.removeItem(reservationStorageKey);
@@ -443,7 +441,6 @@ const loadActiveReservations = async () => {
       }
     }
   } catch (error) {
-    console.error("❌ Failed to fetch active reservations:", error);
 
     activeReservations.value = [];
   } finally {
@@ -661,7 +658,6 @@ const decreaseQuantity = async (id) => {
     await refreshCart();
     updateCartSummaryStorage();
   } catch (error) {
-    console.error("❌ Failed to decrease quantity:", error);
     alert("خطا در کاهش تعداد محصول");
   }
 };
@@ -686,7 +682,6 @@ const removeItem = async (id) => {
     await refreshCart();
     updateCartSummaryStorage();
   } catch (error) {
-    console.error("❌ Failed to remove item:", error);
     alert("خطا در حذف محصول");
   }
 };
@@ -710,7 +705,6 @@ const applyCoupon = async (event) => {
       alert("کد تخفیف با موفقیت اعمال شد");
     }
   } catch (error) {
-    console.error("❌ Coupon check failed:", error);
     couponError.value = error.response?.data?.message || "کد تخفیف نامعتبر است";
     couponDiscount.value = 0;
   } finally {

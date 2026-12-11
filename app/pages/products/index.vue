@@ -109,7 +109,6 @@ async function fetchProducts(message, withBase = false) {
     await loadPageWithBase(tasks, message, withBase ? getBase : undefined);
   } catch (err) {
     error.value = err;
-    console.error("خطا در بارگذاری محصولات:", err);
   } finally {
     pending.value = false;
   }

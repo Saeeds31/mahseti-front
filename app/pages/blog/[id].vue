@@ -148,7 +148,6 @@ const {
     const response = await getBlogDetail(route.params.id);
     return response.data;
   } catch (err) {
-    console.error("❌ Failed to fetch blog:", err);
     throw err;
   }
 });
@@ -172,7 +171,6 @@ const copyLink = async () => {
     await navigator.clipboard.writeText(window.location.href);
     toast.success( "لینک کپی شد");
   } catch (err) {
-    console.error("Failed to copy:", err);
     toast.error( "خطا در کپی کردن لینک");
   }
 };

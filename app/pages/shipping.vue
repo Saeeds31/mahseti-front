@@ -48,8 +48,6 @@ const loadSelectedReservation = () => {
 
     return reservation;
   } catch (error) {
-    console.error("Invalid reservation data:", error);
-
     localStorage.removeItem(reservationStorageKey);
 
     selectedReservation.value = null;
@@ -85,7 +83,6 @@ const loadReservationOrder = async () => {
       selectedAddress.value = reservationAddress.id;
     }
   } catch (error) {
-    console.error("Failed to load reservation order:", error);
   }
 };
 // 🔥 Watch برای تغییر آدرس
@@ -110,7 +107,6 @@ onMounted(async () => {
       cartData.value = JSON.parse(savedCart)
       subtotal.value = cartData.value.totalPrice || 900000
     } catch (err) {
-      console.error('❌ Failed to parse cart data:', err)
     }
   }
 
@@ -210,7 +206,6 @@ async function handleNextStep() {
 
     navigateTo('/payment')
   } catch (err) {
-    console.error('❌ Shipping error:', err)
     toast.error(err.response?.data?.message || 'خطا در ثبت اطلاعات ارسال')
   }
 }

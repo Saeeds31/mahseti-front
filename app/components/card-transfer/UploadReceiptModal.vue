@@ -167,7 +167,6 @@ const uploadReceipt = async () => {
     close();
 
   } catch (err) {
-    console.error('خطا در آپلود:', err);
     toast.error(err.response?.data?.message || 'خطا در آپلود رسید');
   } finally {
     isUploading.value = false;
